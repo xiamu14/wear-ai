@@ -1,61 +1,22 @@
-import {
-  Inter_400Regular,
-  Inter_500Medium,
-  Inter_600SemiBold,
-  Inter_700Bold,
-  useFonts,
-} from '@expo-google-fonts/inter';
-import { Slot } from 'expo-router';
-import { HeroUINativeProvider } from 'heroui-native';
-import { StyleSheet } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { KeyboardProvider } from 'react-native-keyboard-controller';
-import {
-  configureReanimatedLogger,
-  ReanimatedLogLevel,
-} from 'react-native-reanimated';
-import '../../global.css';
-import { AppThemeProvider, useAppTheme } from '../contexts/app-theme-context';
+import "@/src/global.css";
+import { Stack } from "expo-router";
+import { HeroUINativeProvider } from "heroui-native";
+import { StyleSheet } from "react-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
-configureReanimatedLogger({
-  level: ReanimatedLogLevel.warn,
-  strict: false,
-});
-
-function ThemedLayout() {
-  const { currentTheme } = useAppTheme();
-
+export default function RootLayout() {
   return (
-    <HeroUINativeProvider
-      config={{
-        colorScheme: 'system',
-        theme: currentTheme,
-        textProps: {
-          allowFontScaling: false,
-        },
-      }}
-    >
-      <Slot />
-    </HeroUINativeProvider>
-  );
-}
-
-export default function Layout() {
-  useFonts({
-    Inter_400Regular,
-    Inter_500Medium,
-    Inter_600SemiBold,
-    Inter_700Bold,
-  });
-
-  return (
-    <GestureHandlerRootView style={styles.root}>
-      <KeyboardProvider>
-        <AppThemeProvider>
-          <ThemedLayout />
-        </AppThemeProvider>
-      </KeyboardProvider>
-    </GestureHandlerRootView>
+    <SafeAreaProvider>
+      <GestureHandlerRootView style={styles.root}>
+        <HeroUINativeProvider>
+          <Stack>
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="outfit" options={{ headerShown: false }} />
+          </Stack>
+        </HeroUINativeProvider>
+      </GestureHandlerRootView>
+    </SafeAreaProvider>
   );
 }
 

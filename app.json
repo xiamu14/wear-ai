@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "HeroUI Native Example",
-    "slug": "heroui-native-example",
-    "version": "v1.0.0-alpha.14",
+    "name": "Wear AI",
+    "slug": "wear-ai",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "heroui-native-example",
+    "scheme": "wear-ai",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
