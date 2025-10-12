@@ -7,16 +7,43 @@ import {
   IconShirt,
   IconSparkles,
 } from "@tabler/icons-react-native";
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { cn } from "heroui-native";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { popularClothes } from "../data/images";
 
 export default function Outfit() {
-  const { day } = useLocalSearchParams<{ day: string }>();
+  const { day, savedOutfits } = useLocalSearchParams<{
+    day: string;
+    savedOutfits: string;
+  }>();
   const [selected, setSelected] = useState<number[]>([]);
+  const handleNext = useCallback(() => {
+    const selectedItems = popularClothes.filter((item) =>
+      selected.includes(item.id)
+    );
+    router.navigate({
+      pathname: "/designRoom",
+      params: {
+        selectedItems: JSON.stringify(selectedItems),
+        day,
+        savedOutfits,
+      },
+    });
+  }, [day, savedOutfits, selected]);
+  const [selectBarHeight, setSelectBarHeight] = useState(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        setSelected([]);
+        setSelectBarHeight(0);
+      };
+    }, [])
+  );
+
   return (
     <SafeAreaView className="flex-1 bg-white">
       {/* custom page navigation header */}
@@ -39,7 +66,7 @@ export default function Outfit() {
         <View className="flex-1 justify-center items-center">
           <Text className="font-semibold text-lg">Add outfit</Text>
         </View>
-        <View className="justify-end w-[25%]">
+        <View className="justify-end mr-2 w-[25%]">
           <Text
             className="text-gray-500 text-sm text-right truncate"
             numberOfLines={1}
@@ -83,7 +110,8 @@ export default function Outfit() {
               className={cn(
                 "relative p-1 border-2 border-transparent rounded-md w-[32%]",
                 {
-                  " border-gray-300": selected.includes(item.id),
+                  "border-gray-400": selected.includes(item.id),
+                  "bg-gray-50": selected.includes(item.id),
                 }
               )}
               key={index}
@@ -119,7 +147,44 @@ export default function Outfit() {
             </Pressable>
           ))}
         </View>
+        <View
+          className="bg-transparent w-full"
+          style={{ height: selectBarHeight + 20 }}
+        ></View>
       </ScrollView>
+      {selected.length > 0 && (
+        <View
+          className="right-0 bottom-0 left-0 absolute bg-white p-3 py-4 border-gray-300 border-t"
+          onLayout={(event) => {
+            console.log("[selectBarHeight]", event.nativeEvent.layout.height);
+            setSelectBarHeight(event.nativeEvent.layout.height);
+          }}
+        >
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            className=""
+          >
+            {selected?.map((id) => {
+              const item = popularClothes.find((c) => c.id === id);
+
+              return (
+                <Image
+                  key={id}
+                  source={{ uri: item?.image }}
+                  className="mr-3 rounded-md w-16 h-16"
+                />
+              );
+            })}
+          </ScrollView>
+          <Pressable
+            onPress={handleNext}
+            className="items-center self-end bg-[#333] mt-3 mb-3 py-3 rounded-lg w-24"
+          >
+            <Text className="font-semibold text-white">Next</Text>
+          </Pressable>
+        </View>
+      )}
     </SafeAreaView>
   );
 }

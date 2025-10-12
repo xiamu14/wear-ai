@@ -77,7 +77,10 @@ export default function Index() {
                     onPress={() => {
                       router.navigate({
                         pathname: "/outfit",
-                        params: { day: day.label },
+                        params: {
+                          day: day.label,
+                          savedOutfits: JSON.stringify(savedOutFits),
+                        },
                       });
                     }}
                   >

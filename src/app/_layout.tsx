@@ -13,6 +13,8 @@ export default function RootLayout() {
           <Stack>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="outfit" options={{ headerShown: false }} />
+            <Stack.Screen name="designRoom" options={{ headerShown: false }} />
+            <Stack.Screen name="newOutfit" options={{ headerShown: false }} />
           </Stack>
         </HeroUINativeProvider>
       </GestureHandlerRootView>
